@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+<body class="nf-body">
+
+<!-- Header -->
+<header class="nf-header">
+    <div class="nf-logo">MyFlix</div>
+    <nav class="nf-nav">
+        <a href="/">Home</a>
+        <a class="active" href="/music/">Music</a>
+        <a href="/video/">Videos</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<!-- Page Title -->
+<div style="height: 80px;"></div>
+<h2 class="section-title" style="padding-left:20px;">Music Videos</h2>
+
+<!-- MUSIC GRID -->
+<div class="music-grid">
+    {% for m in music %}
+
+        {% if user.is_authenticated %}
+            <!-- If logged in: play on YouTube -->
+            <div class="music-card" onclick="window.open('{{ m.youtube_url }}', '_blank')">
+        {% else %}
+            <!-- If NOT logged in: redirect to login -->
+            <div class="music-card" onclick="window.location.href='/accounts/login/?next=/music/'">
+        {% endif %}
+
+            <img src="{{ m.cover_image.url }}" class="music-cover">
+            <p class="music-title">{{ m.title }}</p>
+            <p class="music-artist">{{ m.artist }}</p>
+        </div>
+
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Videos | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="nf-body">
+
+<header class="nf-header">
+    <div class="nf-logo">MyFlix</div>
+    <nav class="nf-nav">
+        <a href="/">Home</a>
+        <a href="/music/">Music</a>
+        <a class="active" href="/video/">Videos</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<div style="height: 80px;"></div>
+<h2 class="section-title" style="padding-left:20px;">Videos</h2>
+
+<div class="video-grid">
+    {% for v in videos %}
+    <div class="video-card" onclick="window.location.href='/video/{{ v.id }}/'">
+        <img src="{{ v.thumbnail.url }}" class="video-thumb">
+        <p class="video-title">{{ v.title }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

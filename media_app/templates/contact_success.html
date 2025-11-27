@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Message Sent | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .success-box {
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .success-box h1 {
+            font-size: 36px;
+            color: #e50914;
+        }
+
+        .success-box p {
+            font-size: 18px;
+            color: #ddd;
+            margin: 15px 0;
+        }
+
+        .success-btn {
+            padding: 12px 25px;
+            background: #e50914;
+            color: white;
+            font-size: 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .success-btn:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+
+<body class="nf-body">
+
+    <!-- HEADER -->
+    <header class="nf-header">
+        <div class="nf-logo">MyFlix</div>
+        <nav class="nf-nav">
+            <a href="/">Home</a>
+            <a href="/music/">Music</a>
+            <a href="/video/">Videos</a>
+            <a class="active" href="/contact/">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SPACER -->
+    <div style="height: 120px;"></div>
+
+    <div class="success-box">
+        <h1>Thank you!</h1>
+        <p>Your message has been sent successfully.</p>
+        <a href="/" class="success-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

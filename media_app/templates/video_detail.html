@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ video.title }} | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="nf-body video-detail">
+
+<header class="nf-header">
+    <div class="nf-logo">MyFlix</div>
+    <nav class="nf-nav">
+        <a href="/">Home</a>
+        <a href="/music/">Music</a>
+        <a href="/video/">Videos</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<div style="height: 80px;"></div>
+
+<div class="detail-container">
+    <img src="{{ video.thumbnail.url }}" class="detail-poster">
+
+    <div class="detail-info">
+        <h1>{{ video.title }}</h1>
+        <p class="detail-description">{{ video.description }}</p>
+
+        <a href="{{ video.youtube_url }}" target="_blank" class="play-btn">
+            ▶ Watch on YouTube
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

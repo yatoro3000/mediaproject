@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        /* Contact Page Styling */
+        .contact-container {
+            width: 420px;
+            max-width: 95%;
+            background: rgba(0, 0, 0, 0.55);
+            margin: 120px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .contact-container label {
+            font-size: 15px;
+            color: #ddd;
+        }
+
+        .contact-container input,
+        .contact-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .contact-btn {
+            width: 100%;
+            padding: 12px;
+            background: #e50914;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+
+        .contact-btn:hover {
+            background: #b00710;
+        }
+    </style>
+</head>
+
+<body class="nf-body">
+
+    <!-- HEADER -->
+    <header class="nf-header">
+        <div class="nf-logo">MyFlix</div>
+        <nav class="nf-nav">
+            <a href="/">Home</a>
+            <a href="/music/">Music</a>
+            <a href="/video/">Videos</a>
+            <a class="active" href="/contact/">Contact</a>
+        </nav>
+    </header>
+
+    <!-- SPACING BELOW FIXED HEADER -->
+    <div style="height: 100px;"></div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_name">Name</label>
+            {{ form.name }}
+
+            <label for="id_email">Email</label>
+            {{ form.email }}
+
+            <label for="id_message">Message</label>
+            {{ form.message }}
+
+            <button type="submit" class="contact-btn">Send Message</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="nf-body">
+
+<!-- HEADER -->
+<header class="nf-header">
+    <div class="nf-logo">MyFlix</div>
+    <nav class="nf-nav">
+        <a class="active" href="/">Home</a>
+        <a href="/music/">Music</a>
+        <a href="/video/">Videos</a>
+        <a href="/contact/">Contact</a>
+
+        {% if user.is_authenticated %}
+            <a href="/accounts/logout/" class="nf-btn-logout">Logout</a>
+        {% else %}
+            <a href="/accounts/login/" class="nf-btn-login">Login</a>
+            <a href="/accounts/signup/" class="nf-btn-signup">Sign Up</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="nf-hero">
+    <div class="nf-hero-content">
+        <h1>Welcome to My Music & Video</h1>
+        <p>Enjoy your favorite songs and movies like Netflix style.</p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="nf-main">
+
+    <!-- MUSIC ROW -->
+    <div class="nf-section">
+        <h2 class="nf-section-title">Music</h2>
+
+        {% if music %}
+        <div class="nf-row">
+            {% for m in music %}
+
+                {% if user.is_authenticated %}
+                    <div class="nf-card" onclick="window.open('{{ m.youtube_url }}', '_blank')">
+                {% else %}
+                    <div class="nf-card" onclick="window.location.href='/accounts/login/?next=/music/'">
+                {% endif %}
+
+                        {% if m.cover_image %}
+                            <img src="{{ m.cover_image.url }}" class="nf-card-img">
+                        {% else %}
+                            <div class="nf-card-img-placeholder">No Image</div>
+                        {% endif %}
+
+                        <div class="nf-card-info">
+                            <p class="nf-card-title">{{ m.title }}</p>
+                            <p class="nf-card-subtitle">{{ m.artist }}</p>
+                        </div>
+                    </div>
+
+            {% endfor %}
+        </div>
+        {% else %}
+            <p>No music yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- VIDEO ROW -->
+    <div class="nf-section">
+        <h2 class="nf-section-title">Videos</h2>
+
+        {% if videos %}
+        <div class="nf-row">
+            {% for v in videos %}
+
+                {% if user.is_authenticated %}
+                    <div class="nf-card" onclick="window.open('{{ v.youtube_url }}', '_blank')">
+                {% else %}
+                    <div class="nf-card" onclick="window.location.href='/accounts/login/?next=/video/'">
+                {% endif %}
+
+                        {% if v.thumbnail %}
+                            <img src="{{ v.thumbnail.url }}" class="nf-card-img">
+                        {% else %}
+                            <div class="nf-card-img-placeholder">No Image</div>
+                        {% endif %}
+
+                        <div class="nf-card-info">
+                            <p class="nf-card-title">{{ v.title }}</p>
+                        </div>
+                    </div>
+
+            {% endfor %}
+        </div>
+        {% else %}
+            <p>No videos yet.</p>
+        {% endif %}
+    </div>
+
+</main>
+
+</body>
+</html>

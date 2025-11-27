@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music - MyFlix</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="nf-body">
+
+    <!-- Header -->
+    <header class="nf-header">
+        <div class="nf-logo">MyFlix</div>
+        <nav class="nf-nav">
+            <a href="/">Home</a>
+            <a href="/music/">Music</a>
+            <a href="/video/">Videos</a>
+            <a href="/contact/">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="nf-main">
+        <h2 class="nf-section-title">All Music</h2>
+
+        <div class="nf-row">
+            {% for m in music_list %}
+                <div class="nf-card">
+
+                    {% if m.cover_image %}
+                        <img src="{{ m.cover_image.url }}" class="nf-card-img">
+                    {% else %}
+                        <div class="nf-card-img nf-card-img-placeholder">No Image</div>
+                    {% endif %}
+
+                    <div class="nf-card-info">
+                        <h3 class="nf-card-title">{{ m.title }}</h3>
+                        <p class="nf-card-subtitle">{{ m.artist }}</p>
+
+                        <audio controls class="nf-audio">
+                            <source src="{{ m.audio_file.url }}" type="audio/mpeg">
+                        </audio>
+                    </div>
+
+                </div>
+            {% empty %}
+                <p>No music available.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Scroll Effect Script -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.nf-header');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

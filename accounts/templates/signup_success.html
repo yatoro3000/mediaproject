@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Complete - MyFlix</title>
+
+    <style>
+        body {
+            background: #000;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-container {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 40px;
+            width: 420px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        }
+
+        .success-container h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #e50914;
+        }
+
+        .success-container p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .btn-red {
+            display: inline-block;
+            background: #e50914;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-red:hover {
+            background: #f6121d;
+        }
+
+        .link-text {
+            margin-top: 20px;
+        }
+
+        .link-text a {
+            color: #e50914;
+            text-decoration: none;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-container">
+        <h1>登録完了</h1>
+        <p>アカウントの作成が完了しました。</p>
+
+        <a href="/accounts/login/" class="btn-red">ログインする</a>
+
+        <div class="link-text">
+            <p><a href="/">← ホームへ戻る</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

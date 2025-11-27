@@ -1,0 +1,391 @@
+/* ===================================================================
+   GLOBAL SETTINGS
+=================================================================== */
+body.nf-body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* ===================================================================
+   LOGIN / SIGNUP PAGES
+=================================================================== */
+body.signup-body,
+body.login-body {
+    margin: 0;
+    padding: 40px 0;
+    background: linear-gradient(135deg, #1e1e2f, #3c3c54);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.signup-box,
+.login-box {
+    width: 420px;
+    max-width: 90%;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    margin-bottom: 60px;
+}
+
+.signup-box input,
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.signup-box h2,
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.signup-box button,
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+.signup-box button {
+    background: #e50914;
+}
+.signup-box button:hover {
+    background: #b00710;
+}
+
+.login-box button {
+    background: #1DB954;
+}
+.login-box button:hover {
+    background: #12863a;
+}
+
+/* Hide Django help text */
+.signup-box .helptext,
+.signup-box ul,
+.login-box .helptext,
+.login-box ul {
+    display: none !important;
+}
+
+/* ===================================================================
+   HEADER
+=================================================================== */
+.nf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0px;
+    background: rgba(0, 0, 0, 0.85);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    transition: background 0.3s ease;
+}
+
+.nf-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e50914;
+    padding-left: 20px;
+}
+
+.nf-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-right: 20px;
+}
+
+.nf-nav a {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nf-nav a:hover {
+    color: #cccccc;
+}
+
+.nf-nav .active {
+    color: #e50914;
+    font-weight: bold;
+}
+
+/* Header buttons */
+.nf-btn-login,
+.nf-btn-signup,
+.nf-btn-logout {
+    padding: 7px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #fff;
+}
+
+.nf-btn-login { background: #1db954; }
+.nf-btn-login:hover { background: #12863a; }
+
+.nf-btn-signup { background: #e50914; }
+.nf-btn-signup:hover { background: #b00710; }
+
+.nf-btn-logout { background: #444; }
+.nf-btn-logout:hover { background: #222; }
+
+/* ===================================================================
+   HERO SECTION
+=================================================================== */
+.nf-hero {
+    height: 300px;
+    background-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0.3));
+    margin-top: 70px;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+}
+
+.nf-hero-content h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* ===================================================================
+   PAGE SECTIONS
+=================================================================== */
+.nf-main {
+    padding: 20px 40px;
+}
+
+.nf-section {
+    margin-top: 40px;
+}
+
+.nf-section-title {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+/* Horizontal Scroll Container */
+.nf-row {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+/* ===================================================================
+   UNIVERSAL CARD STYLE
+=================================================================== */
+.nf-card {
+    background: #111;
+    border-radius: 8px;
+    width: 240px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.nf-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.1);
+}
+
+.nf-card-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* Title block */
+.nf-card-info {
+    padding: 10px;
+}
+
+.nf-card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.nf-card-subtitle {
+    font-size: 14px;
+    color: #bbb;
+}
+
+/* ===================================================================
+   MUSIC PAGE GRID
+=================================================================== */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Make music items react on hover like videos */
+.music-card {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.music-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 18px rgba(255, 255, 255, 0.1);
+}
+
+
+.music-cover {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.music-title {
+    font-size: 16px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.music-artist {
+    color: #bbb;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .music-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===================================================================
+   VIDEO PAGE GRID
+=================================================================== */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.video-card {
+    background: #111;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.video-card:hover {
+    transform: scale(1.08);
+}
+
+.video-thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.video-title {
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===================================================================
+   VIDEO DETAIL PAGE (Movie Style)
+=================================================================== */
+.detail-container {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+}
+
+.detail-poster {
+    width: 280px;
+    border-radius: 10px;
+}
+
+.detail-info h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.detail-description {
+    font-size: 18px;
+    color: #ccc;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 25px;
+}
+
+.play-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #e50914;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.play-btn:hover {
+    background: #b20710;
+}
+
+/* ===================================================================
+   HEADER SCROLL SHOW
+=================================================================== */
+.nf-header.scrolled {
+    background: rgba(0,0,0,1);
+    padding: 10px 0;
+}
+
+/* ===================================================================
+   FIXES
+=================================================================== */
+
+/* Hide hero on video detail page */
+.nf-body.video-detail .nf-hero {
+    display: none !important;
+}
+
+/* FINAL FIX FOR HOME PAGE VIDEO THUMBNAILS */
+.nf-row .nf-card > img {
+    width: 100% !important;
+    height: 160px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
